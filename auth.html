@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Register | AranBuy</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Auth CSS -->
+    <link rel="stylesheet" href="auth.css">
+
+    <!-- Google Sign-In -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+
+<div class="auth-section">
+    
+    <!-- ================= LOGGED IN PANEL (Initially Hidden) ================= -->
+    <div class="auth-box" id="loggedInPanel" style="display: none;">
+        <div class="logged-in-content">
+            <div class="user-avatar">
+                <i class="fa-solid fa-user-circle"></i>
+            </div>
+            
+            <h2>Welcome Back!</h2>
+            <p class="user-name" id="displayUserName"></p>
+            <p class="user-email" id="displayUserEmail"></p>
+            
+            <div class="account-info">
+                <div class="info-item">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Account Active</span>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <span id="loginTime">Logged in just now</span>
+                </div>
+            </div>
+
+            <div class="logged-in-actions">
+                <a href="index.php" class="auth-btn continue-btn">
+                    <i class="fa-solid fa-home"></i>
+                    Continue Shopping
+                </a>
+                <button class="auth-btn logout-btn" id="logoutBtn">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= LOGIN/REGISTER PANEL ================= -->
+    <div class="auth-box" id="authPanel">
+        <h2>Welcome to AranBuy</h2>
+        <p class="auth-subtitle">Login or create a new account</p>
+
+        <!-- Main Tabs -->
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login">Login</button>
+            <button class="auth-tab" data-tab="register">Register</button>
+        </div>
+
+        <!-- ========== LOGIN PANEL ========== -->
+        <div class="auth-panel active" id="loginPanel">
+
+            <!-- Login Method Tabs -->
+            <div class="login-method-tabs">
+                <button class="method-tab active" data-method="email">
+                    <i class="fa-solid fa-envelope"></i>
+                    Email
+                </button>
+                <button class="method-tab" data-method="phone">
+                    <i class="fa-solid fa-phone"></i>
+                    Phone
+                </button>
+            </div>
+
+            <!-- Email Login Form -->
+            <form class="auth-method-form active" id="loginForm">
+                <div class="auth-input">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Email Address" required>
+                </div>
+
+                <div class="auth-input">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+
+                <button type="submit" class="auth-btn">Login</button>
+            </form>
+
+            <!-- Phone Login Form -->
+            <form class="auth-method-form" id="loginPhoneForm">
+                <div class="auth-input">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="loginPhone" placeholder="10-digit Phone Number" maxlength="10" pattern="[0-9]{10}" required>
+                </div>
+
+                <button type="submit" class="auth-btn">Send OTP</button>
+            </form>
+
+            <!-- OTP Verification for Login -->
+            <div class="otp-verification" id="loginOtpVerification" style="display: none;">
+                <p class="otp-message">
+                    Enter the 6-digit OTP sent to<br>
+                    <strong id="loginPhoneDisplay"></strong>
+                </p>
+
+                <div class="otp-inputs">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                </div>
+
+                <button class="auth-btn" id="verifyLoginOtp">Verify OTP</button>
+
+                <button class="resend-btn" id="resendLoginOtp">
+                    <i class="fa-solid fa-rotate"></i>
+                    Resend OTP
+                </button>
+
+                <button class="back-btn" id="backFromLoginOtp">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back
+                </button>
+            </div>
+
+            <!-- Google Sign-In -->
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <div class="google-signin-wrapper">
+                <div class="g_id_signin"></div>
+            </div>
+
+        </div>
+
+        <!-- ========== REGISTER PANEL ========== -->
+        <div class="auth-panel" id="registerPanel">
+
+            <!-- Register Method Tabs -->
+            <div class="login-method-tabs">
+                <button class="method-tab active" data-method="email">
+                    <i class="fa-solid fa-envelope"></i>
+                    Email
+                </button>
+                <button class="method-tab" data-method="phone">
+                    <i class="fa-solid fa-phone"></i>
+                    Phone
+                </button>
+            </div>
+
+            <!-- Email Register Form -->
+            <form class="auth-method-form active" id="registerForm">
+                <div class="auth-input">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="regName" placeholder="Full Name" required>
+                </div>
+
+                <div class="auth-input">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" id="regEmail" placeholder="Email Address" required>
+                </div>
+
+                <div class="auth-input">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="regPassword" placeholder="Create Password" required>
+                </div>
+
+                <button type="submit" class="auth-btn">Register</button>
+            </form>
+
+            <!-- Phone Register Form -->
+            <form class="auth-method-form" id="registerPhoneForm">
+                <div class="auth-input">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="regPhoneName" placeholder="Full Name" required>
+                </div>
+
+                <div class="auth-input">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="regPhone" placeholder="10-digit Phone Number" maxlength="10" pattern="[0-9]{10}" required>
+                </div>
+
+                <button type="submit" class="auth-btn">Send OTP</button>
+            </form>
+
+            <!-- OTP Verification for Register -->
+            <div class="otp-verification" id="registerOtpVerification" style="display: none;">
+                <p class="otp-message">
+                    Enter the 6-digit OTP sent to<br>
+                    <strong id="regPhoneDisplay"></strong>
+                </p>
+
+                <div class="otp-inputs">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                    <input type="text" class="otp-input" maxlength="1" pattern="[0-9]">
+                </div>
+
+                <button class="auth-btn" id="verifyRegisterOtp">Verify OTP</button>
+
+                <button class="resend-btn" id="resendRegisterOtp">
+                    <i class="fa-solid fa-rotate"></i>
+                    Resend OTP
+                </button>
+
+                <button class="back-btn" id="backFromRegisterOtp">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    Back
+                </button>
+            </div>
+
+            <!-- Google Sign-In -->
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <div class="google-signin-wrapper">
+                <div class="g_id_signin_reg"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="auth.js"></script>
+
+</body>
+</html>

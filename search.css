@@ -1,0 +1,299 @@
+/* ==================== SEARCH PAGE - OPTIMIZED VERSION ==================== */
+.search-page {
+    margin-top: 8rem;
+    min-height: 70vh;
+    padding: 2rem 0;
+    background: linear-gradient(135deg, var(--secondary-clr) 0%, #f9f9f9 100%);
+}
+
+/* ==================== HERO SECTION ==================== */
+.search-hero {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 2rem;
+    padding: 1.8rem 1.5rem;
+    background: var(--white-clr);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+}
+
+.search-hero h2 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    background: linear-gradient(135deg, var(--primary-clr), var(--light-black));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.search-hero .line {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-clr), var(--tag-clr));
+    margin: 0 auto 0.5rem;
+}
+
+/* ==================== SEARCH BAR ==================== */
+.search-bar {
+    max-width: 500px;
+    margin: 0 auto 3rem;
+    display: flex;
+    gap: 1rem;
+    background: var(--white-clr);
+    padding: 1.2rem 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    border: 1px solid #f1f1f1;
+    transition: all 0.3s ease;
+}
+
+.search-bar:focus-within {
+    box-shadow: 0 15px 40px rgba(230,48,61,0.15);
+    border-color: rgba(230,48,61,0.15);
+}
+
+.search-bar input {
+    flex: 1;
+    padding: 1rem 1.1rem;
+    border: 2px solid #f0f0f0;
+    border-radius: 10px;
+    font-size: 0.98rem;
+    background: #fafafa;
+    transition: all 0.3s ease;
+    font-family: inherit;
+}
+
+.search-bar input::placeholder {
+    color: #9e9e9e;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: var(--primary-clr);
+    background: var(--white-clr);
+    box-shadow: 0 0 0 3px rgba(230,48,61,0.08);
+}
+
+.search-bar button {
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--primary-clr), #c92532) !important;
+    color: var(--white-clr) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 0.88rem !important;
+    font-weight: 600 !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    box-shadow: 0 4px 15px rgba(230,48,61,0.3) !important;
+}
+
+.search-bar button:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(230,48,61,0.4) !important;
+}
+
+/* ==================== PERFECT GRID LAYOUT ==================== */
+#searchResults {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+    gap: 1.8rem !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+    padding: 0 1.5rem !important;
+    justify-items: center !important;
+}
+
+/* ==================== OPTIMIZED CARDS (360px height) ==================== */
+.search-card,
+#searchResults > .card {
+    width: 280px !important;
+    height: 360px !important;           /* ← INCREASED HEIGHT for better image visibility */
+    max-width: 280px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+    border-radius: 16px !important;
+    overflow: hidden !important;
+    transition: all 0.3s ease !important;
+    background: var(--white-clr) !important;
+}
+
+.search-card:hover,
+#searchResults > .card:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15) !important;
+}
+
+/* LARGER IMAGES FOR BETTER VISIBILITY */
+.search-card img,
+#searchResults .card img {
+    width: 100% !important;
+    height: 180px !important;           /* ← INCREASED from 140px to 180px */
+    object-fit: cover !important;
+    object-position: center !important;
+}
+
+/* OPTIMIZED CONTENT */
+.search-card-content,
+#searchResults .card-content {
+    padding: 1.2rem !important;         /* ← Slightly more padding */
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* OPTIMIZED TITLE */
+.search-card h3,
+#searchResults .card .title,
+#searchResults .card-content p {
+    font-size: 0.95rem !important;      /* ← Slightly larger text */
+    line-height: 1.4 !important;
+    font-weight: 600 !important;
+    color: var(--light-black) !important;
+    margin-bottom: 0.7rem !important;
+    height: 2.8em !important;           /* ← 2 LINES MAX */
+    overflow: hidden !important;
+    display: -webkit-box !important;
+    -webkit-line-clamp: 2 !important;
+    -webkit-box-orient: vertical !important;
+}
+
+/* OPTIMIZED PRICE */
+.search-price,
+#searchResults .card .amount {
+    font-size: 1.25rem !important;      /* ← Slightly larger price */
+    font-weight: 700 !important;
+    color: var(--primary-clr) !important;
+    margin-bottom: 0.9rem !important;
+}
+
+/* OPTIMIZED BUTTON */
+.search-add-btn,
+.add-to-cart-search {
+    position: static !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    margin-top: auto !important;
+    padding: 0.85rem 1.1rem !important; /* ← Slightly larger button */
+    font-size: 0.85rem !important;
+    font-weight: 600 !important;
+    background: var(--primary-clr) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 8px !important;
+    cursor: pointer !important;
+    text-transform: uppercase !important;
+    transition: all 0.3s ease !important;
+    letter-spacing: 0.3px !important;
+}
+
+.search-add-btn:hover,
+.add-to-cart-search:hover {
+    background: var(--light-black) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2) !important;
+}
+
+/* ==================== STATES ==================== */
+.empty-state,
+.loading,
+.empty {
+    grid-column: 1 / -1 !important;
+    text-align: center !important;
+    padding: 4rem 2rem !important;
+    width: 100% !important;
+    color: #6e6e6e !important;
+}
+
+/* LOADING SPINNER */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .search-page { margin-top: 7rem; padding: 1.5rem 0; }
+    
+    #searchResults {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
+        gap: 1.5rem !important;
+        padding: 0 1rem !important;
+    }
+    
+    .search-card,
+    #searchResults > .card {
+        width: 260px !important;
+        height: 340px !important;       /* TABLET SIZE */
+    }
+    
+    .search-card img,
+    #searchResults .card img {
+        height: 165px !important;
+    }
+    
+    .search-card-content,
+    #searchResults .card-content {
+        padding: 1.1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .search-hero { padding: 1.5rem 1rem; margin-bottom: 1.5rem; }
+    .search-hero h2 { font-size: 1.8rem; }
+    
+    .search-bar {
+        flex-direction: column;
+        gap: 0.8rem;
+        margin: 0 1rem 2rem;
+        padding: 1rem;
+    }
+    
+    .search-bar button {
+        width: 100% !important;
+        padding: 1rem !important;
+    }
+    
+    #searchResults {
+        grid-template-columns: 1fr !important;
+        gap: 1.2rem !important;
+        max-width: 100% !important;
+    }
+    
+    .search-card,
+    #searchResults > .card {
+        width: 100% !important;
+        max-width: 340px !important;
+        height: 360px !important;       /* MOBILE SIZE - Full image visible */
+        margin: 0 auto !important;
+    }
+    
+    .search-card img,
+    #searchResults .card img {
+        height: 180px !important;       /* Same as desktop for consistency */
+    }
+}
+
+/* ==================== OPTIONAL: IMAGE ASPECT RATIO FIX ==================== */
+.search-card .card-img,
+#searchResults .card .card-img {
+    position: relative !important;
+    overflow: hidden !important;
+    background: #f5f5f5 !important;
+}
+
+/* Ensure images don't get cropped awkwardly */
+.search-card img[src*="placeholder"],
+#searchResults .card img[src*="placeholder"] {
+    object-fit: contain !important;
+    background: white !important;
+    padding: 0.5rem !important;
+}

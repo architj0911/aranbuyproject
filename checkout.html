@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout | AranBuy</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Your existing CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar flex container">
+        <a href="index.php" class="logo">
+            Aran<span>Buy.</span>
+        </a>
+
+        <ul class="navlist flex">
+            <li>
+                <a href="index.php" class="link">home</a>
+            </li>
+            <li>
+                <a href="index.php#best-sale" class="link">shop</a>
+            </li>
+            <li>
+        </ul>
+    </nav>
+</header>
+
+
+<main class="checkout-page">
+    <h2>Checkout</h2>
+
+    <!-- Delivery Address -->
+    <div class="checkout-box">
+        <h3>Delivery Address</h3>
+        <input type="text" placeholder="Full Name">
+        <input type="text" placeholder="Address">
+        <input type="text" placeholder="City">
+        <input type="text" placeholder="Pincode">
+    </div>
+
+    <!-- Payment Method -->
+    <div class="checkout-box">
+        <h3>Payment Method</h3>
+
+        <!-- UPI -->
+        <label>
+            <input type="radio" name="payment" value="upi" checked>
+            <img src="images/paytm icon png.jpg" class="pay-icon">
+            Paytm / UPI
+        </label>
+        <label>
+            <input type="radio" name="payment" value="upi" checked>
+            <img src="images/Google Pay logo symbol in vector (_EPS + .SVG + .CDR)" class="pay-icon">
+            GooglePay / UPI
+        </label>
+        <label>
+            <input type="radio" name="payment" value="upi" checked>
+            <img src="images/PhonePe Icon PNG and SVG Vector Free Download.jpg" class="pay-icon">
+            PhonePe / UPI
+        </label>
+
+        <input type="text" placeholder="Enter UPI ID (example@upi)">
+
+        <!-- Credit Card -->
+        <label>
+            <input type="radio" name="payment" value="credit">
+            <i class="fa-solid fa-credit-card"></i>
+            Credit Card
+        </label>
+
+        <input type="text" placeholder="Card Number (1234 5678 9012 3456)">
+        <input type="text" placeholder="Card Holder Name">
+        <input type="text" placeholder="Expiry Date (MM/YY)">
+        <input type="password" placeholder="CVV (123)">
+
+        <!-- Debit Card -->
+        <label>
+            <input type="radio" name="payment" value="debit">
+            <i class="fa-regular fa-credit-card"></i>
+            Debit Card
+        </label>
+
+        <input type="text" placeholder="Card Number (4321 8765 2109 6543)">
+        <input type="text" placeholder="Card Holder Name">
+        <input type="text" placeholder="Expiry Date (MM/YY)">
+        <input type="password" placeholder="CVV (456)">
+
+        <!-- Cash on Delivery -->
+        <label>
+            <input type="radio" name="payment" value="cod">
+            <i class="fa-solid fa-money-bill-wave"></i>
+            Cash on Delivery
+        </label>
+    </div>
+
+    <!-- Total -->
+    <div class="checkout-box total-box">
+        <h3>Total Amount</h3>
+        <p id="checkoutTotal">₹0</p>
+    </div>
+
+    <button class="place-order">Place Order</button>
+</main>
+
+<script src="checkout.js"></script>
+</body>
+</html>
